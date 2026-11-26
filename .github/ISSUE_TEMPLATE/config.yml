@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Diskusi & pertanyaan penggunaan
+    url: https://github.com/galng/manajemen-kos/discussions
+    about: Tanya cara pakai, instalasi, atau konfigurasi di Discussions.

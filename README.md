@@ -1,6 +1,38 @@
-# Manajemen Rumah Kos (KosKu)
+<p align="center">
+  <img src="public/assets/favicon.ico" width="72" height="72" alt="Logo KosKu">
+</p>
 
-Aplikasi manajemen rumah kos berbasis **CodeIgniter 4** untuk multi-properti: kamar, penyewa, kontrak, tagihan, pembayaran, pengeluaran, keluhan, inventaris, dan laporan keuangan — seluruh antarmuka berbahasa Indonesia dengan mata uang **IDR**.
+<h1 align="center">Manajemen Rumah Kos — KosKu</h1>
+
+<p align="center">
+  <a href="https://github.com/galng/manajemen-kos/actions/workflows/ci.yml"><img src="https://github.com/galng/manajemen-kos/actions/workflows/ci.yml/badge.svg" alt="Status CI"></a>
+  <a href="https://www.php.net/"><img src="https://img.shields.io/badge/PHP-%E2%89%A58.2-777BB4?logo=php&logoColor=white" alt="PHP"></a>
+  <a href="https://codeigniter.com/"><img src="https://img.shields.io/badge/CodeIgniter-4.7-EF4223?logo=codeigniter&logoColor=white" alt="CodeIgniter"></a>
+  <img src="https://img.shields.io/badge/bahasa-Indonesia-0169B4?logo=google-translate&logoColor=white" alt="Bahasa Indonesia">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="Lisensi MIT"></a>
+  <a href="https://github.com/galng/manajemen-kos/stargazers"><img src="https://img.shields.io/github/stars/galng/manajemen-kos?style=flat&logo=github&label=bintang" alt="Bintang GitHub"></a>
+</p>
+
+<p align="center">
+  <b>Aplikasi manajemen rumah kos multi-properti</b> — kamar, penyewa, kontrak, tagihan, pembayaran,<br>
+  pengeluaran, keluhan, inventaris, dan laporan keuangan.<br>
+  Seluruh antarmuka berbahasa Indonesia dengan mata uang <b>IDR</b>.
+</p>
+
+---
+
+## Kenapa proyek ini?
+
+- **Otorisasi dua lapis** — filter route *dan* scoping query per `property_id`, dirancang untuk menahan IDOR
+  (pengelola properti A tidak bisa membaca data properti B walau mengubah ID di URL).
+- **Pembuatan tagihan idempoten** — aman dijalankan berkali-kali oleh cron tanpa menghasilkan invoice ganda.
+- **Integritas keuangan** — pembayaran, refund deposit, dan check-out dibungkus transaksi database;
+  setiap perubahan signifikan tercatat di `activity_logs`.
+- **MFA TOTP, CSRF, rate limit, dan audit trail** — temuan lengkap di
+  [`docs/SECURITY_AUDIT_AUTH.md`](docs/SECURITY_AUDIT_AUTH.md).
+- **Migrations-only schema** — setiap perubahan skema dapat ditelusuri dan diulang di mesin lain.
+
+> ⭐ **Kalau proyek ini bermanfaat, tekan tombol *Star*** — membantu developer Indonesia lain menemukannya.
 
 > Dokumen perancangan (single source of truth): [`docs/Perancangan Aplikasi Manajemen Rumah Kos - arsip v1.0.md`](docs/Perancangan%20Aplikasi%20Manajemen%20Rumah%20Kos%20-%20arsip%20v1.0.md)
 > Blueprint implementasi & kriteria terima: [`docs/BLUEPRINT_IMPLEMENTASI.md`](docs/BLUEPRINT_IMPLEMENTASI.md)
@@ -96,9 +128,34 @@ docs/            # dokumen perancangan & audit
 ## Pengujian
 
 ```bash
-php composer test        # atau: php vendor/bin/phpunit
+composer test                 # alias untuk: php vendor/bin/phpunit
+npm run build                 # pastikan CSS ter-build bila kelas baru ditambahkan
 ```
+
+> Dua tes database (`ExampleDatabaseTest`) membutuhkan ekstensi PHP **`sqlite3`** —
+> di XAMPP: aktifkan `extension=sqlite3` di `php.ini`, lalu restart Apache.
+
+## Dokumen terkait
+
+| Dokumen | Isi |
+| --- | --- |
+| [`docs/BLUEPRINT_IMPLEMENTASI.md`](docs/BLUEPRINT_IMPLEMENTASI.md) | Daftar tugas, skeleton kode, kriteria terima per modul |
+| [`docs/SECURITY_AUDIT_AUTH.md`](docs/SECURITY_AUDIT_AUTH.md) | Hasil audit keamanan & autentikasi |
+| [`docs/Perancangan Aplikasi Manajemen Rumah Kos - arsip v1.0.md`](docs/Perancangan%20Aplikasi%20Manajemen%20Rumah%20Kos%20-%20arsip%20v1.0.md) | Dokumen perancangan (single source of truth) |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Aturan kontribusi & alur pull request |
+| [`SECURITY.md`](SECURITY.md) | Cara melaporkan kerentanan |
+| [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Kode etik komunitas |
+
+## Berkontribusi
+
+Issue *bug*, usulan fitur, dan pull request sangat dibuka. Baca [`CONTRIBUTING.md`](CONTRIBUTING.md)
+sebelum mulai supaya konvensi skema, otorisasi, dan bahasa UI tetap konsisten.
 
 ## Lisensi
 
 MIT — lihat [`LICENSE`](LICENSE).
+
+---
+
+<p align="center">Dibuat dengan CodeIgniter 4 · Tailwind CSS · Dompdf · Chart.js<br>
+<b>⭐ Star repository ini kalau bermanfaat</b> — terima kasih!</p>
