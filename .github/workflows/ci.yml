@@ -37,8 +37,15 @@ jobs:
 
       - name: Lint (php -l)
         run: |
-          set -e
-          find app public tests -name '*.php' -print0 | xargs -0 -n1 -P4 php -l > /dev/null
+          set -euo pipefail
+          gagal=$(find app public tests -name '*.php' -print0 \
+            | xargs -0 -n1 -P4 php -l 2>&1 \
+            | grep -v '^No syntax errors' || true)
+          if [ -n "$gagal" ]; then
+            echo "$gagal"
+            echo "::error::Ada file PHP yang gagal lint — lihat daftar di atas."
+            exit 1
+          fi
           echo "Semua file PHP lolos lint."
 
       - name: Jalankan unit test

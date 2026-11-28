@@ -1,6 +1,9 @@
 # Normalisasi baris: teks disimpan LF di repo, checkout menyesuaikan OS
 * text=auto
 
+# Lisensi disimpan selalu LF agar deteksi SPDX GitHub (MIT) stabil
+LICENSE text eol=lf
+
 # File binar tidak boleh diubah
 *.png   binary
 *.jpg   binary

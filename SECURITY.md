@@ -12,7 +12,7 @@
 
 Kirim laporan privat melalui **GitHub Security Advisories** repo ini
 (*Security* → *Report a vulnerability*), atau lewat email pemilik repo
-(`galng` di GitHub) dengan subjek `[KEAMANAN] manajemen-kos`.
+(`galng` di GitHub) dengan subjek `[KEAMANAN] manajemen-rumah-kos`.
 
 Sertakan:
 

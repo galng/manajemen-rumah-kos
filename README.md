@@ -1,16 +1,16 @@
 <p align="center">
-  <img src="public/assets/favicon.ico" width="72" height="72" alt="Logo KosKu">
+  <img src="public/favicon.ico" width="72" height="72" alt="Logo KosKu">
 </p>
 
 <h1 align="center">Manajemen Rumah Kos — KosKu</h1>
 
 <p align="center">
-  <a href="https://github.com/galng/manajemen-kos/actions/workflows/ci.yml"><img src="https://github.com/galng/manajemen-kos/actions/workflows/ci.yml/badge.svg" alt="Status CI"></a>
+  <a href="https://github.com/galng/manajemen-rumah-kos/actions/workflows/ci.yml"><img src="https://github.com/galng/manajemen-rumah-kos/actions/workflows/ci.yml/badge.svg" alt="Status CI"></a>
   <a href="https://www.php.net/"><img src="https://img.shields.io/badge/PHP-%E2%89%A58.2-777BB4?logo=php&logoColor=white" alt="PHP"></a>
   <a href="https://codeigniter.com/"><img src="https://img.shields.io/badge/CodeIgniter-4.7-EF4223?logo=codeigniter&logoColor=white" alt="CodeIgniter"></a>
   <img src="https://img.shields.io/badge/bahasa-Indonesia-0169B4?logo=google-translate&logoColor=white" alt="Bahasa Indonesia">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="Lisensi MIT"></a>
-  <a href="https://github.com/galng/manajemen-kos/stargazers"><img src="https://img.shields.io/github/stars/galng/manajemen-kos?style=flat&logo=github&label=bintang" alt="Bintang GitHub"></a>
+  <a href="https://github.com/galng/manajemen-rumah-kos/stargazers"><img src="https://img.shields.io/github/stars/galng/manajemen-rumah-kos?style=flat&logo=github&label=bintang" alt="Bintang GitHub"></a>
 </p>
 
 <p align="center">
@@ -154,6 +154,10 @@ sebelum mulai supaya konvensi skema, otorisasi, dan bahasa UI tetap konsisten.
 ## Lisensi
 
 MIT — lihat [`LICENSE`](LICENSE).
+
+Kode pihak ketiga yang ikut serta tetap memakai lisensinya masing-masing,
+terutama framework **CodeIgniter 4** (MIT, © British Columbia Institute of Technology
+dan CodeIgniter Foundation) serta Dompdf, Tailwind CSS, dan pustaka front-end lain.
 
 ---
 

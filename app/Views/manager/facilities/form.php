@@ -15,7 +15,7 @@
         <div>
             <label class="label">Icon (opsional)</label>
             <input class="input" type="text" name="icon"
-                value="<?= esc($row['icon'] ?? '') }}" placeholder="WiFi">
+                value="<?= esc($row['icon'] ?? '') ?>" placeholder="WiFi">
         </div>
     </div>
 

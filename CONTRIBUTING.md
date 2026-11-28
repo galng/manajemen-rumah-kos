@@ -6,8 +6,8 @@ berbahasa Indonesia, jadi **seluruh teks UI, pesan validasi, dan nilai enum ditu
 ## Mulai
 
 ```bash
-git clone https://github.com/galng/manajemen-kos.git
-cd manajemen-kos
+git clone https://github.com/galng/manajemen-rumah-kos.git
+cd manajemen-rumah-kos
 composer install
 cp .env.example .env          # isi kredensial database
 php spark migrate
