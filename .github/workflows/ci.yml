@@ -48,6 +48,9 @@ jobs:
           fi
           echo "Semua file PHP lolos lint."
 
+      - name: Siapkan folder writable
+        run: mkdir -p writable/{cache,logs,session,uploads,debugbar,backups}
+
       - name: Jalankan unit test
         run: php vendor/bin/phpunit --no-coverage --testdox
 
