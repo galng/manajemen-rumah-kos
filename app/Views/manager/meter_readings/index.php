@@ -1,11 +1,11 @@
 <?= $this->extend('layouts/manager') ?>
 <?= $this->section('content') ?>
 
-<?= $this->include('components/page_header', [
+<?= view('components/page_header', [
     'title'    => 'Meteran',
     'subtitle' => 'Pencatatan pemakaian listrik dan air per kamar per periode.',
     'action'   => '<button class="btn-primary" onclick="openModalForm({ title: \'Perekaman Meteran\', url: \'/manager/meter-readings/create\' })">+ Rekam Meteran</button>',
-]) ?>
+], ['saveData' => false]) ?>
 
 <div class="card overflow-hidden">
     <div class="overflow-x-auto p-4">

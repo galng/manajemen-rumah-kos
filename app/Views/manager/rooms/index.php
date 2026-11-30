@@ -1,14 +1,14 @@
 <?= $this->extend('layouts/manager') ?>
 <?= $this->section('content') ?>
 
-<?= $this->include('components/page_header', [
+<?= view('components/page_header', [
     'title'    => 'Kamar',
     'subtitle' => 'Kelola daftar kamar, denah per lantai, dan status ketersediaan.',
     'action'   => '<div class="flex gap-2">'
         . '<button class="btn-primary" onclick="openModalForm({ title: \'Tambah Kamar\', url: \'/manager/rooms/create\' })">+ Tambah Kamar</button>'
         . '<button class="btn-primary bg-orange-600 hover:bg-orange-700" onclick="openModalForm({ title: \'Tambah Massal\', html: bulkFormHtml() })">+ Tambah Massal</button>'
         . '</div>',
-]) ?>
+], ['saveData' => false]) ?>
 
 <div class="card overflow-hidden">
     <div class="overflow-x-auto p-4">
@@ -76,7 +76,7 @@ function bulkFormHtml() {
                 });
             }
         });
-    </script>
+    <\/script>
     `;
 }
 

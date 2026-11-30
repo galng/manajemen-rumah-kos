@@ -53,9 +53,11 @@ class DataTable extends BaseController
             $query->select($config['select']);
         }
 
-        // Cakupan properti (lorus kedua otorisasi)
+        // Cakupan properti (lorus kedua otorisasi).
+        // $propertyColumn: 'property_id' (tabel operasional) atau 'id' (tabel properties).
+        $propertyColumn = $config['property_column'] ?? 'property_id';
         if (! empty($config['scope_property'])) {
-            $this->scopeProperty($query, $config['alias']);
+            $this->scopeProperty($query, $config['alias'], $propertyColumn);
         }
 
         // Cakupan penghuni: hanya tenant_id milik sendiri
@@ -90,7 +92,7 @@ class DataTable extends BaseController
 
         // Filter properti eksplisit (dari dropdown) — tetap dibatasi cakupan pengguna
         if (! empty($get['property_id']) && ! empty($config['scope_property'])) {
-            $query->where($config['alias'] . '.property_id', (int) $get['property_id']);
+            $query->where($config['alias'] . '.' . $propertyColumn, (int) $get['property_id']);
         }
 
         // Filter kategori
@@ -641,6 +643,7 @@ class DataTable extends BaseController
                 'alias'         => 'p',
                 'select'        => 'p.*, (SELECT COUNT(*) FROM rooms WHERE property_id = p.id) AS room_count',
                 'scope_property'=> true,
+                'property_column' => 'id', // kunci tabel properties adalah id
                 'searchable'    => ['p.name', 'p.code', 'p.city'],
                 'orderable'     => ['p.name', 'p.code', 'p.city', 'p.created_at'],
             ],

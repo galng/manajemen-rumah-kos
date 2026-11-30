@@ -1,10 +1,10 @@
 <?= $this->extend('layouts/manager') ?>
 <?= $this->section('content') ?>
 
-<?= $this->include('components/page_header', [
+<?= view('components/page_header', [
     'title'    => 'Pembayaran',
     'subtitle' => 'Antrean pembayaran menunggu verifikasi dan riwayat transaksi.',
-]) ?>
+], ['saveData' => false]) ?>
 
 <div class="card overflow-hidden">
     <div class="overflow-x-auto p-4">

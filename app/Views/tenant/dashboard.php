@@ -26,12 +26,12 @@
     <div class="card p-4">
         <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Sisa Kontrak</p>
         <p class="mt-1 text-lg font-bold text-slate-800"><?= $daysLeft !== null ? $daysLeft . ' hari' : '-' ?></p>
-        <p class="text-xs text-slate-500"><?= esc($contract['status'] ?? '-') ?></p>
+        <p class="text-xs text-slate-500"><?= esc(ucwords(str_replace('_', ' ', $contract['status'] ?? '-'))) ?></p>
     </div>
     <div class="card p-4">
         <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Deposit</p>
         <p class="mt-1 text-lg font-bold text-slate-800"><?= rupiah(($deposit['amount'] ?? 0) - (($deposit['deduction_amount'] ?? 0) + ($deposit['refund_amount'] ?? 0))) ?></p>
-        <p class="text-xs text-slate-500"><?= esc($deposit['status'] ?? '-') ?></p>
+        <p class="text-xs text-slate-500"><?= esc(ucwords(str_replace('_', ' ', $deposit['status'] ?? '-'))) ?></p>
     </div>
 </div>
 

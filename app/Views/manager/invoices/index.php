@@ -1,14 +1,14 @@
 <?= $this->extend('layouts/manager') ?>
 <?= $this->section('content') ?>
 
-<?= $this->include('components/page_header', [
+<?= view('components/page_header', [
     'title'    => 'Tagihan',
     'subtitle' => 'Daftar tagihan per periode, status pelunasan, dan aksi pembayaran.',
     'action'   => '<div class="flex gap-2">'
         . '<button class="btn-primary" onclick="openModalForm({ title: \'Tagihan Manual\', url: \'/manager/invoices/create\' })">+ Buat Tagihan</button>'
         . '<button class="btn-primary bg-orange-600 hover:bg-orange-700" onclick="if(confirm(\'Jalankan penagihan otomatis untuk hari ini?\')){ $.post(\'/manager/invoices/generate\', function(r){ toast(r.status===\'success\'?\'success\':\'error\', r.message); $(\'#data-table\').DataTable().ajax.reload(); }); }">▶ Generate Otomatis</button>'
         . '</div>',
-]) ?>
+], ['saveData' => false]) ?>
 
 <div class="mb-4 flex gap-3">
     <label class="label">Status</label>

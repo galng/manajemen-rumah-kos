@@ -1,10 +1,10 @@
 <?= $this->extend('layouts/manager') ?>
 <?= $this->section('content') ?>
 
-<?= $this->include('components/page_header', [
+<?= view('components/page_header', [
     'title'    => 'Deposit',
     'subtitle' => 'Dana jaminan penyewa per kontrak: terima, potong, dan kembalikan.',
-]) ?>
+], ['saveData' => false]) ?>
 
 <div class="card overflow-hidden">
     <div class="overflow-x-auto p-4">

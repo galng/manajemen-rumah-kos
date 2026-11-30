@@ -81,7 +81,9 @@ $unread = $db->table('notifications')
     ->where('is_read', 0)
     ->countAllResults();
 
-$seg    = explode('/', trim((string) service('request')->getUri()->getPath(), '/'));
+// getPath() menyisipkan base path + index.php sehingga segmen menu bawah
+// salah baca (index.php/tenant/invoices → seg[1] = 'tenant'); pakai route path.
+$seg    = explode('/', trim((string) service('request')->getUri()->getRoutePath(), '/'));
 $seg2   = $seg[1] ?? '';
 $isHome = count($seg) <= 1;
 
@@ -105,7 +107,7 @@ $bottomNav = [
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/datatables.net-dt@1.13.8/css/dataTables.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/datatables.net-dt@1.13.8/css/jquery.dataTables.min.css">
     <link rel="stylesheet" href="<?= asset('assets/css/app.css') ?>">
     <meta name="csrf-token" content="<?= csrf_hash() ?>">
     <style>
@@ -281,7 +283,7 @@ $bottomNav = [
         </header>
 
         <!-- Halaman -->
-        <main class="flex-1 pb-28">
+        <main class="flex-1 p-4 lg:p-6 pb-28">
             <?= $this->renderSection('content') ?>
         </main>
 

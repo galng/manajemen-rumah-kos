@@ -1,10 +1,10 @@
 <?= $this->extend('layouts/manager') ?>
 <?= $this->section('content') ?>
 
-<?= $this->include('components/page_header', [
+<?= view('components/page_header', [
     'title'    => 'Keluhan',
     'subtitle' => 'Laporan keluhan penghuni dan timeline penanganan.',
-]) ?>
+], ['saveData' => false]) ?>
 
 <div class="card overflow-hidden">
     <div class="overflow-x-auto p-4">

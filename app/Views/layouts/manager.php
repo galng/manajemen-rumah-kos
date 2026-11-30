@@ -22,7 +22,9 @@ if (in_array($u['role'] ?? '', ['admin', 'pengelola'], true)) {
     $properties = $q->get()->getResultArray();
 }
 
-$uri  = service('request')->getUri()->getPath();
+// getPath() menyisipkan base path + index.php (mis. /index.php/admin) sehingga
+// pencocokan menu aktif selalu gagal — pakai route path relatif baseURL.
+$uri  = '/' . trim(service('request')->getUri()->getRoutePath(), '/');
 $seg  = explode('/', trim($uri, '/'));
 
 $unread = $db->table('notifications')
@@ -31,8 +33,9 @@ $unread = $db->table('notifications')
     ->countAllResults();
 
 /** Menu sidebar: [label, icon, url, prefix aktif] */
+// Dasbor menyesuai peran: pengelola ke /manager (bukan /admin — kena 403).
 $menu = [
-    ['Dashboard', 'layout-dashboard', '/admin', 'admin'],
+    ['Dashboard', 'layout-dashboard', $isAdmin ? '/admin' : '/manager', $isAdmin ? 'admin' : 'manager'],
 ];
 
 if ($isAdmin) {
@@ -84,7 +87,7 @@ $isActive = static function (string $prefix) use ($uri): bool {
     <script src="https://unpkg.com/lucide@latest"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/datatables.net-dt@1.13.8/css/dataTables.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/datatables.net-dt@1.13.8/css/jquery.dataTables.min.css">
     <link rel="stylesheet" href="<?= asset('assets/css/app.css') ?>">
 
     <meta name="csrf-token" content="<?= csrf_hash() ?>">

@@ -1,11 +1,11 @@
 <?= $this->extend('layouts/manager') ?>
 <?= $this->section('content') ?>
 
-<?= $this->include('components/page_header', [
+<?= view('components/page_header', [
     'title'    => 'Inventaris',
     'subtitle' => 'Aset per kamar/properti, kuantitas, kondisi, dan mutasi stok.',
     'action'   => '<button class="btn-primary" onclick="openModalForm({ title: \'Tambah Inventaris\', url: \'/manager/inventory/create\' })">+ Tambah Barang</button>',
-]) ?>
+], ['saveData' => false]) ?>
 
 <div class="card overflow-hidden">
     <div class="overflow-x-auto p-4">

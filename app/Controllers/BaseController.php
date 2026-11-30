@@ -144,12 +144,15 @@ abstract class BaseController extends Controller
     }
 
     /**
-     * Terapkan cakupan properti pada query builder tabel yang punya kolom property_id.
+     * Terapkan cakupan properti pada query builder.
+     *
+     * $column menyesuaikan kunci tabel: 'property_id' untuk tabel operasional,
+     * 'id' untuk tabel properties itu sendiri.
      */
-    protected function scopeProperty(BaseBuilder $builder, string $alias = ''): BaseBuilder
+    protected function scopeProperty(BaseBuilder $builder, string $alias = '', string $column = 'property_id'): BaseBuilder
     {
         $ids    = $this->accessiblePropertyIds();
-        $column = ($alias !== '' ? $alias . '.' : '') . 'property_id';
+        $column = ($alias !== '' ? $alias . '.' : '') . $column;
 
         if ($ids === null) {
             return $builder; // admin: semua properti

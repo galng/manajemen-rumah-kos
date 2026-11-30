@@ -15,10 +15,11 @@ class Dashboard extends BaseController
         $month  = (int) date('n');
         $year   = (int) date('Y');
 
-        // Properti yang terlihat (admin: semua aktif, pengelola: penugasan)
+        // Properti yang terlihat (admin: semua aktif, pengelola: penugasan).
+        // Kunci tabel properties adalah 'id', bukan 'property_id'.
         $props = $db->table('properties')->where('is_active', 1);
-        $this->scopeProperty($props);
-        $propertyIds = array_map(static fn ($p) => (int) $p->id, $props->get()->getResultArray());
+        $this->scopeProperty($props, '', 'id');
+        $propertyIds = array_map(static fn ($p) => (int) $p['id'], $props->get()->getResultArray());
 
         $inPid = $propertyIds === [] ? [-1] : $propertyIds;
 

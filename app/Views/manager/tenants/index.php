@@ -1,11 +1,11 @@
 <?= $this->extend('layouts/manager') ?>
 <?= $this->section('content') ?>
 
-<?= $this->include('components/page_header', [
+<?= view('components/page_header', [
     'title'    => 'Penghuni',
     'subtitle' => 'Data penyewa, NIK, kontak darurat, dan akun portal.',
     'action'   => '<button class="btn-primary" onclick="openModalForm({ title: \'Tambah Penghuni\', url: \'/manager/tenants/create\' })">+ Tambah Penghuni</button>',
-]) ?>
+], ['saveData' => false]) ?>
 
 <div class="card overflow-hidden">
     <div class="overflow-x-auto p-4">

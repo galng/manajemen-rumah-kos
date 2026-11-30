@@ -1,11 +1,11 @@
 <?= $this->extend('layouts/manager') ?>
 <?= $this->section('content') ?>
 
-<?= $this->include('components/page_header', [
+<?= view('components/page_header', [
     'title'    => 'Pengeluaran',
     'subtitle' => 'Catatan pengeluaran operasional per properti dan kategori.',
     'action'   => '<button class="btn-primary" onclick="openModalForm({ title: \'Tambah Pengeluaran\', url: \'/manager/expenses/create\' })">+ Tambah Pengeluaran</button>',
-]) ?>
+], ['saveData' => false]) ?>
 
 <div class="card overflow-hidden">
     <div class="overflow-x-auto p-4">

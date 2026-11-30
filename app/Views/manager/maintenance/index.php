@@ -1,11 +1,11 @@
 <?= $this->extend('layouts/manager') ?>
 <?= $this->section('content') ?>
 
-<?= $this->include('components/page_header', [
+<?= view('components/page_header', [
     'title'    => 'Perawatan',
     'subtitle' => 'Jadwal dan catatan perawatan korektif & preventif per kamar.',
     'action'   => '<button class="btn-primary" onclick="openModalForm({ title: \'Jadwalkan Perawatan\', url: \'/manager/maintenance/create\' })">+ Jadwalkan Perawatan</button>',
-]) ?>
+], ['saveData' => false]) ?>
 
 <div class="card overflow-hidden">
     <div class="overflow-x-auto p-4">

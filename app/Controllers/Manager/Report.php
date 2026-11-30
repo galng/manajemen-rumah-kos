@@ -109,7 +109,9 @@ class Report extends BaseController
             'propertyName' => $propertyName,
             'propertyCode' => $propertyCode,
             'scopeLabel'   => $scopeLabel,
-        ] + $result; // flatten rows/summary/buckets/breakdown/net ke $data
+            // View membaca $data['rows'], $data['summary'], dst. (sama seperti view admin)
+            'data'         => $result,
+        ];
 
         return view('manager/reports', $data);
     }

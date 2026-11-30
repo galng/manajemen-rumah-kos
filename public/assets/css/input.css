@@ -7,6 +7,10 @@
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
+    /* Kontrol bawaan browser (select, input type=search, scrollbar) mengikuti
+       tema OS. Tanpa ini, pengguna Windows mode gelap mendapat kotak hitam
+       dengan teks gelap pada kontrol DataTables yang tidak punya kelas CSS. */
+    color-scheme: light;
   }
   body {
     @apply bg-neutral-50 text-neutral-800 antialiased;

@@ -74,7 +74,7 @@
             <?php foreach ($cards as $k => $v): ?>
                 <div class="card">
                     <p class="text-xs font-semibold uppercase tracking-wide text-slate-400"><?= esc(str_replace('_', ' ', $k)) ?></p>
-                    <p class="mt-1 text-lg font-bold text-slate-800"><?= rupiah($v) ?></p>
+                    <p class="mt-1 text-lg font-bold text-slate-800"><?= $k === 'jumlah' ? number_format($v, 0, ',', '.') : rupiah($v) ?></p>
                 </div>
             <?php endforeach ?>
         </div>
@@ -89,8 +89,11 @@
             if ($segment === 'pendapatan') {
                 $table .= '<table class="table-base w-full"><thead><tr><th>Periode</th><th class="text-right">Tagihan</th><th class="text-right">Terbayar</th><th class="text-right">Sisa</th></tr></thead><tbody>';
                 foreach ($data['rows'] ?? [] as $r) {
-                    $table .= '<tr><td>' . tanggal_id($r['periode'] . '-01') . '</td><td class="text-right">' . rupiah($r['tagihan'] ?? $r['total'] ?? 0)
-                        . '</td><td class="text-right">' . rupiah($r['terbayar'] ?? 0) . '</td><td class="text-right">' . rupiah($r['sisa'] ?? 0) . '</td></tr>';
+                    // Basis kas: yang tersedia hanya total terbayar, tagihan/sisa tidak dihitung.
+                    $kas = ! isset($r['tagihan']);
+                    $table .= '<tr><td>' . tanggal_id($r['periode'] . '-01') . '</td><td class="text-right">' . ($kas ? '–' : rupiah($r['tagihan'] ?? 0))
+                        . '</td><td class="text-right">' . rupiah($kas ? ($r['total'] ?? 0) : ($r['terbayar'] ?? 0))
+                        . '</td><td class="text-right">' . ($kas ? '–' : rupiah($r['sisa'] ?? 0)) . '</td></tr>';
                 }
                 $table .= '</tbody></table>';
             } elseif ($segment === 'tunggakan') {

@@ -115,11 +115,12 @@ class Mfa extends BaseController
             return redirect()->to(session()->get('mfa_redirect_after') ?: $this->homeFor($user['role']));
         }
 
-        // Jika sudah diverifikasi, lanjutkan
+        // Jika sudah diverifikasi, lanjutkan.
+        // 'mfa_verified' TIDAK boleh dihapus di sini: MfaFilter membacanya pada
+        // setiap request — menghapusnya membuat /admin → /mfa/verify berputar.
         if (session()->get('mfa_verified') === true) {
             $target = session()->get('mfa_redirect_after');
             session()->remove('mfa_redirect_after');
-            session()->remove('mfa_verified');
 
             return redirect()->to($target ?: $this->homeFor($user['role']));
         }
