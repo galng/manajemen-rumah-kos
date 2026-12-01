@@ -121,6 +121,7 @@ const ADMIN_SHOTS = [
     { url: '/admin/reports/pendapatan', name: '10-laporan-admin', desc: 'Laporan pendapatan admin (grafik + ekspor PDF/CSV)' },
     { url: '/admin/logs',      name: '11-log-aktivitas',    desc: 'Log aktivitas (audit trail) seluruh pengguna' },
     { url: '/admin/settings',  name: '12-pengaturan',       desc: 'Pengaturan aplikasi (MFA, CAPTCHA, dst.)' },
+    { url: '/admin/licenses',  name: '43-lisensi',          desc: 'Lisensi aplikasi: status, aktivasi & penerbitan kunci', table: false },
 ];
 
 const MANAGER_SHOTS = [

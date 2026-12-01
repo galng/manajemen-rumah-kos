@@ -1,21 +1,109 @@
-MIT License
+LISENSI PROPRIETARY — KosKu (Manajemen Rumah Kos)
+Copyright (c) 2026 galng (https://github.com/galng/manajemen-rumah-kos)
 
-Copyright (c) 2026 galng
+Hak Cipta Dilindungi Undang-Undang Hak Cipta No. 28 Tahun 2014 (Republik Indonesia)
+dan perjanjian internasional. Karya ini BUKAN perangkat lunak bebas (open source).
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+---------------------------------------------------------------------------
+1. PEMBERIAN LISENSI
+---------------------------------------------------------------------------
 
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
+1.1  Berkas LICENSE ini, seluruh kode sumber (source code), basis data skema,
+     dokumentasi, dan aset yang menyertainya ("Software") dilindungi hak cipta
+     milik Pemilik (sebagaimana tercantum di atas).
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
+1.2  Setiap orang yang mengunduh, menyalin, memasang, atau menggunakan
+     Software ("Pengguna") dianggap telah membaca, memahami, dan MENYETUJUI
+     seluruh ketentuan lisensi ini. Penggunaan tanpa persetujuan dilarang.
+
+1.3  Penggunaan diizinkan secara terbatas, tidak eksklusif, dapat dicabut
+     (revokeable), dan TIDAK dapat dialihkan (non-transferable), hanya untuk
+     mengelola usaha rumah kos milik Pengguna sendiri.
+
+---------------------------------------------------------------------------
+2. LARANGAN PERUBAHAN LISENSI (TIDAK BISA DIUBAH / DIEDIT)
+---------------------------------------------------------------------------
+
+2.1  Pengguna DILARANG mengubah, menyunting, mengurangi, menambah, menerjemahkan
+     ulang, atau menghapus sebagian maupun seluruh isi berkas LICENSE ini,
+     serta pemberitahuan hak cipta yang ada di dalam source code.
+
+2.2  Pengguna DILARANG mengubah, menghapus, atau menyembunyikan identitas Pemilik
+     (nama, tautan repositori, stempel waktu) dari berkas mana pun dalam Software.
+
+2.3  Larangan pada pasal 2.1 dan 2.2 berlaku juga ketika Software telah
+     diunduh (download) dan tersimpan di perangkat Pengguna: berkas lisensi
+     yang sudah diunduh tetap tidak boleh diubah maupun diedit.
+
+2.4  Satu-satunya cara memperoleh izin perubahan adalah MENGHUBUNGI PEMILIK
+     terlebih dahulu dan memperoleh persetujuan tertulis. Persetujuan itu
+     wajib disimpan sebagai bukti. Perubahan tanpa izin tertulis adalah
+     pelanggaran hak cipta.
+
+     Kontak Pemilik:
+       GitHub : https://github.com/galng/manajemen-rumah-kos
+       Issues : https://github.com/galng/manajemen-rumah-kos/issues
+       (atau email yang tercantum pada akun GitHub Pemilik)
+
+2.5  Pengguna DILARANG menjual ulang, mendistribusikan, memublikasikan, atau
+     membagikan source code kepada pihak ketiga mana pun, baik gratis maupun
+     berbayar, tanpa izin tertulis dari Pemilik.
+
+---------------------------------------------------------------------------
+3. LISENSI BERBAYAR (PEMBELI YANG SUDAH MEMBAYAR)
+---------------------------------------------------------------------------
+
+3.1  Pengguna yang telah MEMBAYAR lisensi kepada Pemilik ("Pembeli Berbayar")
+     memperoleh hak penuh atas salinan Software yang dibelinya, meliputi hak
+     untuk memodifikasi source code, menyesuaikan, dan menghapus salinan
+     lisensi pada instalasinya, sepanjang hal itu dilakukan untuk kebutuhan
+     usahanya sendiri dan sesuai perjanjian tertulis dengan Pemilik.
+
+3.2  Hak pada pasal 3.1 melekat pada Pembeli Berbayar yang tercatat pada
+     Pemilik (tercatat melalui prosedur penerbitan lisensi di
+     docs/LISENSI.md), dan hanya berlaku selama masa lisensi yang dibeli.
+
+3.3  Penerbitan kode aktivasi (license key) hanya dilakukan oleh Pemilik
+     SETELAH pembayaran diterima. Prosedur pemberian lisensi ada di
+     docs/LISENSI.md.
+
+3.4  Pemilik berhak MENAMBAH, MENGUBAH, atau MENCABUT (menonaktifkan) lisensi
+     Pembeli Berbayar bila pelanggaran ketentuan ini terjadi, sesuai
+     perjanjian tertulis kedua belah pihak.
+
+---------------------------------------------------------------------------
+4. BATASAN TANGGUNG JAWAB (DISCLAIMER)
+---------------------------------------------------------------------------
+
+4.1  Software diberikan "SEBAGAIMANA ADANYA" (as is), tanpa jaminan apa pun,
+     baik tersurat maupun tersirat, termasuk jaminan kelayakan jual, kesesuaian
+     untuk tujuan tertentu, maupun tidak adanya pelanggaran.
+
+4.2  Pemilik tidak bertanggung jawab atas kerugian langsung maupun tidak
+     langsung yang timbul dari penggunaan Software, termasuk kehilangan data,
+     kerugian bisnis, atau gangguan operasional.
+
+4.3  Pengguna bertanggung jawab penuh atas data, konfigurasi, dan keamanan
+     instalasinya sendiri.
+
+---------------------------------------------------------------------------
+5. KETENTUAN LAIN
+---------------------------------------------------------------------------
+
+5.1  Software beserta berkas LICENSE-nya harus tetap UTUH ketika disalin atau
+     dicadangkan (backup), termasuk ketika diunggah ke penyimpanan pribadi.
+
+5.2  Ketentuan lisensi ini tunduk pada hukum Negara Republik Indonesia.
+
+5.3  Pertanyaan, permohonan perubahan lisensi, dan pembelian lisensi baru
+     silakan hubungi Pemilik pada kontak pada pasal 2.4. Prosedur penerbitan
+     kode lisensi setelah pembayaran: docs/LISENSI.md.
+
+---------------------------------------------------------------------------
+RINGKASAN (bahasa sederhana)
+---------------------------------------------------------------------------
+- Source code boleh dipakai untuk kelola rumah kos sendiri.
+- Berkas LICENSE tidak boleh diubah/dihapus — boleh hanya setelah izin Pemilik.
+- Setelah unduh, lisensi tetap tidak boleh diubah/diedit.
+- Sudah bayar? Hak penuh: source code & lisensi boleh diedit dan dihapus
+  sesuai kesepakatan tertulis — kode aktivasinya diberikan setelah pembayaran.

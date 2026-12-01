@@ -39,6 +39,7 @@ class Filters extends BaseFilters
         'property.scope' => \App\Filters\PropertyScopeFilter::class,
         'mfa'            => \App\Filters\MfaFilter::class,
         'captcha'        => \App\Filters\CaptchaFilter::class,
+        'license'        => \App\Filters\LicenseFilter::class,
     ];
 
     /**
@@ -80,6 +81,21 @@ class Filters extends BaseFilters
             // 'honeypot',
             'csrf',
             // 'invalidchars',
+            // Gerbang lisensi — kecuali halaman lisensi, MFA, auth, dan logout
+            // agar tidak pernah loop saat kunci belum/bisa diaktifkan.
+            'license' => [
+                'except' => [
+                    'admin/licenses*',
+                    'lisensi',
+                    'mfa/*',
+                    'login',
+                    'forgot-password*',
+                    'reset-password*',
+                    'logout',
+                    '403',
+                    '404',
+                ],
+            ],
         ],
         'after' => [
             'honeypot',

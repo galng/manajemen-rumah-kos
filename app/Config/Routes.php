@@ -65,6 +65,20 @@ $routes->post('change-password', 'Auth::changePassword');
 $routes->get('403', static fn () => view('errors/403'));
 $routes->get('404', static fn () => view('errors/404'));
 
+// Halaman status lisensi (publik — tanpa gerbang lisensi agar tidak loop).
+$routes->get('lisensi', static function () {
+    $license = service('license');
+    $status  = $license->status();
+    $u       = session()->get('user') ?? [];
+
+    return view('lisensi', [
+        'status'     => $status,
+        'reasonText' => $license->reasonText($status['reason']),
+        'contact'    => config(\Config\License::class)->contact,
+        'isAdmin'    => ($u['role'] ?? '') === 'admin',
+    ]);
+});
+
 // ---------------------------------------------------------------------------
 // MFA (Multi-Factor Authentication) — diluar grup mfa agar tidak loop
 // ---------------------------------------------------------------------------
@@ -92,6 +106,15 @@ $routes->group('admin', ['filter' => ['auth', 'role:admin', 'mfa']], static func
     $routes->post('settings', 'Admin\Settings::save');
 
     $routes->get('logs', 'Admin\ActivityLog::index');
+
+    // Lisensi aplikasi (status, aktivasi, penerbitan kunci berbayar)
+    $routes->get('licenses', 'Admin\License::index');
+    $routes->post('licenses/activate', 'Admin\License::activate');
+    $routes->post('licenses', 'Admin\License::store');
+    $routes->get('licenses/(:num)/edit', 'Admin\License::edit/$1');
+    $routes->post('licenses/(:num)', 'Admin\License::update/$1');
+    $routes->post('licenses/(:num)/revoke', 'Admin\License::revoke/$1');
+    $routes->post('licenses/(:num)/delete', 'Admin\License::delete/$1');
 
     $routes->get('reports', static fn () => redirect()->to('/admin/reports/pendapatan'));
     $routes->get('reports/(:segment)/export/(pdf|csv)', 'Admin\Report::export/$1/$2');

@@ -9,7 +9,7 @@
   <a href="https://www.php.net/"><img src="https://img.shields.io/badge/PHP-%E2%89%A58.2-777BB4?logo=php&logoColor=white" alt="PHP"></a>
   <a href="https://codeigniter.com/"><img src="https://img.shields.io/badge/CodeIgniter-4.7-EF4223?logo=codeigniter&logoColor=white" alt="CodeIgniter"></a>
   <img src="https://img.shields.io/badge/bahasa-Indonesia-0169B4?logo=google-translate&logoColor=white" alt="Bahasa Indonesia">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="Lisensi MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/lisensi-proprietary-8B5CF6?logo=lock&logoColor=white" alt="Lisensi Proprietary"></a>
   <a href="https://github.com/galng/manajemen-rumah-kos/stargazers"><img src="https://img.shields.io/github/stars/galng/manajemen-rumah-kos?style=flat&logo=github&label=bintang" alt="Bintang GitHub"></a>
 </p>
 
@@ -52,7 +52,7 @@
 
 ## Tangkapan Layar
 
-42 tangkapan layar seluruh menu beserta fungsinya — dihasilkan otomatis oleh
+43 tangkapan layar seluruh menu beserta fungsinya — dihasilkan otomatis oleh
 [`tools/screenshots.mjs`](tools/screenshots.mjs) (Playwright, 1440×900) dan disimpan di
 [`docs/screenshots/`](docs/screenshots/). Setiap peran masuk dengan akunnya sendiri sehingga
 sidebar menampilkan menu yang memang berhak diakses.
@@ -72,6 +72,7 @@ sidebar menampilkan menu yang memang berhak diakses.
 | ![Form properti](docs/screenshots/07-form-properti.jpg)<br>**Form properti** — tambah / ubah data properti | ![Pengelola](docs/screenshots/08-pengelola.jpg)<br>**Pengelola** — daftar pengelola & penugasan properti |
 | ![Form pengelola](docs/screenshots/09-form-pengelola.jpg)<br>**Form pengelola** — buat akun, set sandi, & akses properti | ![Laporan admin](docs/screenshots/10-laporan-admin.jpg)<br>**Laporan** — rekap konsolidasi semua properti + ekspor CSV/PDF |
 | ![Log aktivitas](docs/screenshots/11-log-aktivitas.jpg)<br>**Log aktivitas** — jejak audit tindakan pengguna | ![Pengaturan](docs/screenshots/12-pengaturan.jpg)<br>**Pengaturan** — konfigurasi aplikasi |
+| ![Lisensi aplikasi](docs/screenshots/43-lisensi.jpg)<br>**Lisensi** — status, aktivasi kunci, & penerbitan kode lisensi |  |
 
 ### Pengelola
 
@@ -208,7 +209,15 @@ sebelum mulai supaya konvensi skema, otorisasi, dan bahasa UI tetap konsisten.
 
 ## Lisensi
 
-MIT — lihat [`LICENSE`](LICENSE).
+**Proprietary** — lihat [`LICENSE`](LICENSE). Kode sumber boleh dipakai untuk
+mengelola rumah kos sendiri, tetapi **berkas `LICENSE` tidak boleh diubah atau
+dihapus**; perubahan hanya dengan izin tertulis pembuat. Pembeli yang sudah
+membayar memperoleh hak penuh atas salinannya (pasal 3 LICENSE).
+
+Aplikasi juga bergerbang **kode lisensi** (`LIC-…`): tanpa kode yang
+diterbitkan setelah pembayaran, seluruh halaman terkunci. Prosedur pemberian
+lisensi setelah pembayaran, template email, aktivasi, dan pencabutan ada di
+[`docs/LISENSI.md`](docs/LISENSI.md).
 
 Kode pihak ketiga yang ikut serta tetap memakai lisensinya masing-masing,
 terutama framework **CodeIgniter 4** (MIT, © British Columbia Institute of Technology

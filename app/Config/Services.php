@@ -19,14 +19,13 @@ use CodeIgniter\Config\BaseService;
  */
 class Services extends BaseService
 {
-    /*
-     * public static function example($getShared = true)
-     * {
-     *     if ($getShared) {
-     *         return static::getSharedInstance('example');
-     *     }
-     *
-     *     return new \CodeIgniter\Example();
-     * }
-     */
+    /** Layanan lisensi aplikasi (license key). */
+    public static function license(bool $getShared = true): \App\Libraries\LicenseService
+    {
+        if ($getShared) {
+            return static::getSharedInstance('license');
+        }
+
+        return new \App\Libraries\LicenseService();
+    }
 }

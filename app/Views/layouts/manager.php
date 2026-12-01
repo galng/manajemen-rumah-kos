@@ -46,6 +46,7 @@ if ($isAdmin) {
         ['Laporan', 'bar-chart-3', '/admin/reports/pendapatan', 'admin/reports'],
         ['Log Aktivitas', 'activity', '/admin/logs', 'admin/logs'],
         ['Pengaturan', 'settings', '/admin/settings', 'admin/settings'],
+        ['Lisensi', 'key', '/admin/licenses', 'admin/licenses'],
     ];
 }
 
